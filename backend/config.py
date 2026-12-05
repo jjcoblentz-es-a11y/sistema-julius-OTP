@@ -18,6 +18,7 @@ RESOURCES = {
  'proveedor': ('idproveedor','compras', {'razon_social': S(150,True),'documento': S(20),'telefono': S(20),'direccion': S(255),'correo': S(100),'estado': B}),
 }
 PERMISSIONS = {
+ 'reportes': 'Generación y consulta de reportes administrativos',
  'seguridad': 'Administración de usuarios, roles, funciones y bitácora',
  'inventario': 'Administración de productos, categorías, almacenes y existencias',
  'compras': 'Administración de proveedores y compras',

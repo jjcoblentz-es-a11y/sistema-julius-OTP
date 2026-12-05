@@ -11,10 +11,12 @@ from database import conectar_db
 from security import COOKIE, current_user, require, audit, hash_password, verify_password, issue_token
 from config import RESOURCES, PERMISSIONS
 from comprobante import generar_comprobante
+from reportes import router as reportes_router
 
 app = FastAPI(title='Comercial Julius V2', version='2.0.0')
 FRONTEND = Path(__file__).resolve().parent.parent / 'frontend'
 app.mount('/static', StaticFiles(directory=FRONTEND), name='static')
+app.include_router(reportes_router)
 
 @app.exception_handler(psycopg.Error)
 async def db_error(request, exc):
